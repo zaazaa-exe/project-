@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GetAway</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0b5560;--ink:#17343a;--or:#f4743b;--ord:#b8430f;--ye:#fbb44c;--cream:#fff6ea;--sky:#7fb6bf;--gr:#5d8f5b;--line:#ead9c2;--mut:#56696d;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--teal);color:var(--ink);font:15px/1.45 'Open Sans',sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh}
+h1,h2,h3,.p{font-family:Poppins,sans-serif;line-height:1.15;margin:0;color:var(--teal)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+#app{width:100%;max-width:390px;height:100vh;height:100dvh;background:var(--cream);display:flex;flex-direction:column;overflow:hidden;position:relative}
+@media(max-width:599px){#app{max-width:none}}
+@media(min-width:600px){#app{height:min(844px,96vh);border-radius:34px;border:9px solid #10282d}}
+main{flex:1;overflow-y:auto;scrollbar-width:none}main::-webkit-scrollbar{display:none}
+.pad{padding:16px 18px}
+.cta{display:block;width:100%;background:var(--or);color:#2b0f02;font:700 17px Poppins,sans-serif;border-radius:14px;padding:14px;min-height:52px}
+.foot{padding:12px 18px 16px;background:var(--cream);border-top:1px solid var(--line)}
+.note{font-size:13px;color:var(--mut);margin:0}
+.hero{background:var(--teal);color:#fff;padding:16px 18px 50px;position:relative;overflow:hidden}
+.hero h1{color:#fff;font-size:27px;max-width:11em;margin-top:12px}.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font:700 20px Poppins;color:#fff}.tog{display:flex;gap:6px}.tog button{border:1px solid #ffffff80;border-radius:99px;padding:0 13px;font-size:13px;font-weight:600;color:#fff;min-height:36px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:-34px 14px 0;position:relative}
+label,.lab{display:block;font-weight:700;font-size:14px;color:var(--teal)}
+select{width:100%;height:46px;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:0 10px;font-size:16px;margin-top:5px}
+.bud{font:700 30px Poppins;color:var(--ord);margin:2px 0 0}input[type=range]{width:100%;accent-color:var(--or);height:32px;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--teal);color:#fff}.bar h2{color:#fff;font-size:18px}.back{width:44px;font-size:22px;color:#fff}
+.chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:13px;font-weight:600;margin:0 4px 6px 0}
+.dest{display:grid;grid-template-columns:104px 1fr;width:100%;text-align:start;background:#fff;border-radius:16px;overflow:hidden;margin-bottom:11px;padding:0}
+.dest svg{width:104px;height:100%;min-height:108px;display:block}.dest div{padding:11px 12px}.dest h3{font-size:17px}.pr{font:700 17px Poppins;color:var(--ord)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:7px;padding:2px 8px;margin:4px 0;background:#dcebd9;color:#28522a}.tag.no{background:#fde0d2;color:#8a2f0a}.tag.w{background:#feecc9;color:#6b4300}
+.sec{font-size:15px;margin:14px 0 8px}.off{opacity:.8}
+.pic svg{display:block;width:100%;height:168px}
+.vis{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px}
+.ck{display:flex;gap:10px;align-items:center;width:100%;text-align:start;padding:3px 0;font-size:15px}.ck i{flex:none;width:24px;height:24px;border:2px solid var(--teal);border-radius:7px;display:grid;place-items:center;font:700 15px Poppins;color:#fff}.ck.on i{background:var(--teal)}
+.src{background:#e3f0f1;border-radius:11px;padding:9px 11px;font-size:13.5px;margin-top:8px}.src a{color:var(--teal);font-weight:700}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}.row b{font-variant-numeric:tabular-nums}.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:9px;font:700 19px Poppins;color:var(--ord)}
+.left{background:#dcebd9;color:#28522a;border-radius:10px;padding:8px 11px;font-weight:700;font-size:14px;margin-top:9px}.left.no{background:#fde0d2;color:#8a2f0a}
+.act{display:flex;justify-content:space-between;align-items:center;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:8px;text-align:start}.act.on{border-color:var(--teal);background:#e3f0f1}.act b{color:var(--teal);white-space:nowrap}
+.pass{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:14px}.pass header{background:var(--or);color:#2b0f02;font:700 15px Poppins;padding:11px 16px}.pass .b{padding:14px 16px}.pass .cut{border-top:2px dashed var(--or)}
+.sheet{position:absolute;inset:0;background:#0b2a30cc;display:flex;align-items:flex-end;z-index:5}.sheet>div{background:var(--cream);border-radius:22px 22px 0 0;padding:20px 18px;width:100%}.sheet h2{font-size:21px;margin-bottom:8px}
+.ghost{width:100%;color:var(--teal);font-weight:700}
+@media(prefers-reduced-motion:no-preference){main>*{animation:in .28s ease-out}@keyframes in{from{transform:translateY(10px);opacity:.3}}}
+</style></head><body><div id="app"></div>
+<script>{
+// Maldives rule read from the Maldives diplomatic mission page on 17 Dec 2026. Every price is a sample.
+const D=[
+{id:'maldives',n:'Maldives',s:'Guesthouse island',v:'ok',t:'Free visa on arrival, 30 days',ver:1,f:29000,h:1500,e:750,tr:2600,vf:0,ins:900,k:'sea',a:[['Snorkeling trip',1400],['Sandbank picnic',1100],['Sunset fishing',900]]},
+{id:'jordan',n:'Jordan',s:'Petra and Amman',v:'ok',t:'Visa-free',f:11500,h:1400,e:800,tr:3200,vf:0,ins:700,k:'rock',a:[['Petra day visit',3600],['Wadi Rum jeep tour',2200],['Amman food walk',900]]},
+{id:'malaysia',n:'Malaysia',s:'Kuala Lumpur',v:'ok',t:'Visa-free',f:31000,h:1200,e:650,tr:1500,vf:0,ins:900,k:'city',a:[['Batu Caves',300],['Street food night',600],['Towers view deck',1500]]},
+{id:'kenya',n:'Kenya',s:'Nairobi and safari',v:'ok',t:'Visa-free',f:24000,h:1900,e:900,tr:3800,vf:0,ins:900,k:'safari',a:[['National park safari',4200],['Giraffe centre',900],['Karura forest',300]]},
+{id:'indonesia',n:'Indonesia',s:'Bali',v:'ok',t:'Visa on arrival',f:39000,h:1100,e:600,tr:1800,vf:1700,ins:900,k:'sea',a:[['Ubud rice terraces',700],['Surf lesson',1500],['Temple tour',900]]},
+{id:'italy',n:'Italy',s:'Rome',v:'no',t:'Visa needed in advance',k:'city',f:0,h:0,e:0,tr:0,vf:0,ins:0,a:[]},
+{id:'japan',n:'Japan',s:'Tokyo',v:'no',t:'Visa needed in advance',k:'rock',f:0,h:0,e:0,tr:0,vf:0,ins:0,a:[]}];
+const CK=['Valid passport','Return or onward ticket','Booked place to stay','Traveller Declaration, online, within 96 hours before your flight'];
+const SRC='https://2026.mdvmission.gov.mv/uk/articles/visa-and-passport-information-17';
+const art=k=>{const sun='<circle cx="232" cy="38" r="21" fill="#fbb44c"/>';const g={
+sea:`<rect width="300" height="168" fill="#bfe0e3"/>${sun}<rect y="92" width="300" height="76" fill="#2d8c98"/><path d="M0 138q75-22 150-6t150-8v44H0z" fill="#f6dcae"/><path d="M92 134q4-42 22-64" stroke="#8a5a33" stroke-width="7" fill="none"/><path d="M114 70q-30-18-46 8 24-10 46-8 2-30 34-26-22 8-34 26 30-8 42 18-20-16-42-18" fill="#5d8f5b"/><path d="M196 92v-18l18-14 18 14v18z" fill="#f4743b"/><path d="M200 92v12M228 92v12" stroke="#17343a" stroke-width="3"/>`,
+rock:`<rect width="300" height="168" fill="#fde3c4"/>${sun}<path d="M0 168V60l46-28 34 36 40-44 60 40 44-20 76 50v74z" fill="#d9713f"/><path d="M96 168V92h86v76z" fill="#b9532a"/><path d="M90 92l49-26 49 26z" fill="#8f3d1c"/><path d="M106 168V100h9v68zM134 168v-44h14v44zM164 168V100h9v68z" fill="#fde3c4"/>`,
+city:`<rect width="300" height="168" fill="#cfe5e8"/>${sun}<path d="M0 168v-50h40v-26h34v40h26v36zM200 168v-62h36v22h64v40z" fill="#7fb6bf"/><path d="M116 168V58l12-34 12 34v110zM156 168V58l12-34 12 34v110z" fill="#0b5560"/><path d="M140 92h16v9h-16z" fill="#f4743b"/><path d="M0 158h300v10H0z" fill="#5d8f5b"/>`,
+safari:`<rect width="300" height="168" fill="#fbd9a0"/><circle cx="210" cy="70" r="36" fill="#f4743b"/><path d="M0 126q150-26 300 0v42H0z" fill="#8a9a4c"/><path d="M78 132V74" stroke="#5a3a1f" stroke-width="7"/><path d="M28 78q50-38 102 0-50-12-102 0" fill="#4d7a45"/><path d="M196 134v-26h40v26h-7v-14h-26v14zM232 108V72l13-6 7 8h-11v38z" fill="#b8652a"/>`};
+return `<svg viewBox="0 0 300 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g[k]}</svg>`};
+let S={b:50000,n:5,m:'February',cur:'EGP',ar:0,v:'search',id:null,ck:{},ac:{}};
+const RATE=55,$=x=>S.cur=='EGP'?'EGP '+Math.round(x).toLocaleString('en-US'):'$'+Math.round(x/RATE).toLocaleString('en-US');
+const base=d=>d.f+d.h*S.n+d.e*S.n+d.tr+d.vf+d.ins,acts=d=>d.a.reduce((t,a,i)=>t+(S.ac[d.id+i]?a[1]:0),0),tot=d=>base(d)+acts(d);
+const T=()=>S.ar?{h:'لفين تقدر تسافر بجد؟',p:'جواز السفر',eg:'مصري',b:'ميزانية الرحلة كلها',n:'الليالي',m:'الشهر',go:'وريني الأماكن',w:'الجنسية بس عشان نعرف التأشيرة. مش بنطلب رقم الجواز.'}:{h:'Where can you actually go?',p:'Passport',eg:'Egyptian',b:'Budget for the whole trip',n:'Nights',m:'Month',go:'Show my destinations',w:'We use your nationality to check visa rules. We never ask for your passport number.'};
+const M={January:'يناير',February:'فبراير',March:'مارس',April:'أبريل',May:'مايو',June:'يونيو'};
+const bar=(t,b)=>`<div class="bar"><button class="back" data-go="${b}" aria-label="Back">←</button><h2>${t}</h2></div>`;
+const card=d=>{const x=d.v=='no',o=!x&&base(d)>S.b;return `<button class="dest ${x||o?'off':''}" data-d="${d.id}" ${x?'disabled':''}>${art(d.k)}<div><h3>${d.n}</h3><span class="note">${d.s}</span><br><span class="tag ${x?'no':o?'w':''}">${d.t}</span><br>${x?'':`<span class="pr">${$(base(d))}</span>`}</div></button>`};
+const V={
+search(){const t=T();return `<main ${S.ar?'dir="rtl" lang="ar"':''}><div class="hero"><div class="top"><span class="logo">GetAway</span><span class="tog"><button data-t="ar">${S.ar?'English':'عربي'}</button><button data-t="cur">${S.cur}</button></span></div><h1>${t.h}</h1></div>
+<div class="card"><label for="ps">${t.p}</label><select id="ps"><option>${t.eg}</option></select><p class="note" style="margin-top:5px">${t.w}</p>
+<label for="bu" style="margin-top:14px">${t.b}</label><p class="bud" id="bv" dir="ltr">${$(S.b)}</p><input id="bu" type="range" min="15000" max="100000" step="1000" value="${S.b}">
+<div class="two"><div><label for="ni">${t.n}</label><select id="ni">${[3,4,5,6,7,10].map(n=>`<option ${n==S.n?'selected':''}>${n}</option>`).join('')}</select></div><div><label for="mo">${t.m}</label><select id="mo">${Object.keys(M).map(m=>`<option value="${m}" ${m==S.m?'selected':''}>${S.ar?M[m]:m}</option>`).join('')}</select></div></div></div><div class="pad"></div></main><div class="foot"><button class="cta" data-go="results">${t.go}</button></div>`},
+results(){const s=D.filter(d=>d.v!='no').sort((a,b)=>base(a)-base(b)),ok=s.filter(d=>base(d)<=S.b),ov=s.filter(d=>base(d)>S.b),no=D.filter(d=>d.v=='no');
+return bar(ok.length?`${ok.length} ${ok.length==1?'place':'places'} you can go`:'Nothing fits yet','search')+`<main><div class="pad"><span class="chip">Egyptian passport</span><span class="chip">${$(S.b)}</span><span class="chip">${S.n} nights, ${S.m}</span>
+<div style="height:4px"></div>${ok.map(card).join('')||'<p>Raise the budget or cut a night to see places.</p>'}${ov.length?`<h3 class="sec">Over your budget</h3>${ov.map(card).join('')}`:''}<h3 class="sec">Needs a visa before you book</h3>${no.map(card).join('')}<p class="note">Prototype. Prices are samples, not live fares.</p></div></main>`},
+dest(){const d=D.find(x=>x.id==S.id),l=S.b-tot(d);return bar(d.n,'results')+`<main><div class="pic">${art(d.k)}</div><div class="pad"><div class="vis"><h3>Can I enter?</h3><span class="tag">${d.t}</span>${d.ver?CK.map((c,i)=>`<button class="ck ${S.ck[i]?'on':''}" data-c="${i}" aria-pressed="${!!S.ck[i]}"><i>${S.ck[i]?'✓':''}</i><span>${c}</span></button>`).join('')+`<div class="src"><b>Last checked 17 Dec 2026</b><br>Source: <a href="${SRC}" target="_blank" rel="noopener">Maldives diplomatic mission</a>. Confirm before you pay.</div>`:`<div class="src"><b>Official check pending</b><br>The full checklist opens once two people have checked this rule.</div>`}</div>
+<div class="vis"><h3>Full cost, ${S.n} nights</h3>${[['Flights',d.f],['Stay',d.h*S.n],['Food',d.e*S.n],['Local transport',d.tr],['Visa',d.vf],['Insurance',d.ins],['Activities',acts(d)]].map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]||r[0]!='Visa'?$(r[1]):'Free'}</b></div>`).join('')}<div class="tot"><span>Estimate</span><span>${$(tot(d))}</span></div><div class="left ${l<0?'no':''}">${l<0?$(-l)+' over your budget':$(l)+' left from your budget'}</div><p class="note" style="margin-top:7px">Sample prices for this prototype.</p></div>
+<div class="vis"><h3>Things to do</h3>${d.a.map((a,i)=>`<button class="act ${S.ac[d.id+i]?'on':''}" data-a="${d.id+i}" aria-pressed="${!!S.ac[d.id+i]}"><span>${a[0]}</span><b>${S.ac[d.id+i]?'Added':'+ '+$(a[1])}</b></button>`).join('')}</div></div></main><div class="foot"><button class="cta" data-go="plan">Build my trip</button></div>`},
+plan(){const d=D.find(x=>x.id==S.id),A=d.a.filter((a,i)=>S.ac[d.id+i]),n=CK.filter((c,i)=>S.ck[i]).length;return bar('Your trip','dest')+`<main><div class="pad"><div class="pass"><header>Cairo to ${d.n}</header>${art(d.k).replace('<svg','<svg style="display:block;width:100%;height:120px"')}<div class="b"><div class="row"><span>When</span><b>${S.n} nights, ${S.m}</b></div><div class="row"><span>Entry</span><b>${d.t}</b></div>${d.ver?`<div class="row"><span>Checklist</span><b>${n} of ${CK.length} done</b></div>`:''}<div class="row"><span>Activities</span><b>${A.map(a=>a[0]).join(', ')||'None yet'}</b></div></div><div class="b cut"><div class="tot" style="padding:0"><span>Estimate</span><span>${$(tot(d))}</span></div></div></div>
+<h3 class="sec">Book through partners</h3>${[['Flights',d.f],['Guesthouse',d.h*S.n],['Insurance',d.ins]].map(r=>`<button class="act" style="background:#fff" data-p="${r[0]}"><span>${r[0]}<br><span class="note">from ${$(r[1])}</span></span><b>Book</b></button>`).join('')}<p class="note" style="margin-top:12px">You pay the partner's normal price. They pay GetAway a commission.</p></div></main>`}};
+const app=document.getElementById('app');
+function draw(keep){const m=app.querySelector('main'),y=keep&&m?m.scrollTop:0;app.innerHTML=V[S.v]();const k=app.querySelector('main');if(keep)k.querySelectorAll(':scope>*').forEach(e=>e.style.animation='none');k.scrollTop=y}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+if(x.go){S.v=x.go;draw()}else if(x.d){S.id=x.d;S.v='dest';draw()}else if(x.c){S.ck[x.c]=!S.ck[x.c];draw(1)}else if(x.a){S.ac[x.a]=!S.ac[x.a];draw(1)}
+else if(x.t=='ar'){S.ar=!S.ar;draw(1)}else if(x.t=='cur'){S.cur=S.cur=='EGP'?'USD':'EGP';draw(1)}
+else if(x.p){app.insertAdjacentHTML('beforeend',`<div class="sheet" role="dialog" aria-modal="true"><div><h2>You're leaving GetAway</h2><p style="margin:0 0 14px">${x.p} are booked and paid on our partner's site, at the same price you'd pay there.</p><button class="cta" data-x="1">Continue to partner</button><button class="ghost" data-x="2">Stay here</button></div></div>`.replace('Guesthouse are','Guesthouses are').replace('Insurance are','Insurance is').replace('is booked and paid','is bought'));app.querySelector('.sheet .cta').focus({focusVisible:false})}
+else if(x.x=='1')app.querySelector('.sheet>div').innerHTML='<h2>End of the prototype</h2><p style="margin:0 0 14px">In the live app, the partner site opens here.</p><button class="cta" data-x="2">Back to my trip</button>';
+else if(x.x)app.querySelector('.sheet').remove()});
+app.addEventListener('input',e=>{const t=e.target;if(t.id=='bu'){S.b=+t.value;document.getElementById('bv').textContent=$(S.b)}if(t.id=='ni')S.n=+t.value;if(t.id=='mo')S.m=t.value});
+const h=window.claude?.hot;h?.snapshot?.(()=>S);const go=d=>{if(d&&d.v)S=d;draw()};h?.ready?h.ready(go):go(h?.data);
+}</script></body></html>
